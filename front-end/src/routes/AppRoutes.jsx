@@ -2,6 +2,8 @@ import { Navigate, Route, Routes } from "react-router-dom";
 import Login from "../pages/Login";
 import Dashboard from "../pages/Dashboard";
 import SettingsAccount from "../pages/SettingsAccount";
+import SettingsExportHistory from "../pages/SettingsExportHistory";
+import Universe from "../pages/Universe";
 import DashboardLayout from "../components/DashboardLayout";
 
 // Simple PrivateRoute wrapper
@@ -39,7 +41,9 @@ export default function AppRoutes() {
         }
       >
         <Route path="/dashboard" element={<Dashboard />} />
+        <Route path="/universe" element={<Universe />} />
         <Route path="/settings/account" element={<SettingsAccount />} />
+        <Route path="/settings/exports" element={<SettingsExportHistory />} />
         {/* Fallback for unmatched routes inside protected area */}
         <Route path="*" element={<Navigate to="/dashboard" replace />} />
       </Route>

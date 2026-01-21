@@ -1,7 +1,7 @@
 import { Layout, Menu, Dropdown, Button } from "antd";
 import { useState, useEffect } from "react";
 import { Link, useNavigate, useLocation, Outlet } from "react-router-dom";
-import { DashboardOutlined, SettingOutlined, DownOutlined } from "@ant-design/icons";
+import { DashboardOutlined, SettingOutlined, DownOutlined, GlobalOutlined } from "@ant-design/icons";
 
 const { Header, Sider, Content } = Layout;
 
@@ -14,6 +14,8 @@ export default function DashboardLayout({ user: propUser }) {
   // Determine selected menu key
   const selectedKey = location.pathname === "/dashboard"
     ? "dashboard"
+    : location.pathname === "/universe"
+    ? "universe"
     : location.pathname.startsWith("/settings")
     ? "settings:account"
     : null;
@@ -22,7 +24,8 @@ export default function DashboardLayout({ user: propUser }) {
 
   // Load user from prop or localStorage
   useEffect(() => {
-    if (propUser) {
+    if (propUser) {<div className="
+      "></div>
       setUser(propUser);
     } else {
       const storedUser = localStorage.getItem("user");
@@ -79,6 +82,11 @@ export default function DashboardLayout({ user: propUser }) {
               label: <Link to="/dashboard">Dashboard</Link>,
             },
             {
+              key: "universe",
+              icon: <GlobalOutlined />,
+              label: <Link to="/universe">Universe</Link>,
+            },
+            {
               key: "settings",
               icon: <SettingOutlined />,
               label: "Settings",
@@ -86,6 +94,10 @@ export default function DashboardLayout({ user: propUser }) {
                 {
                   key: "settings:account",
                   label: <Link to="/settings/account">Account Settings</Link>,
+                },
+                {
+                  key: "settings:exports",
+                  label: <Link to="/settings/exports">Export History</Link>,
                 },
               ],
             },
